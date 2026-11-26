@@ -9,16 +9,16 @@ Summary:	Library to pack/unpack pixels
 Summary(pl.UTF-8):	Biblioteka do pakowania/rozpakowywania pikseli
 Name:		libp2p
 Version:	0
-%define	gitref	f52c14efc88c
-%define	snap	20240415
+%define	gitref	869fa993041f9f3af7d9ac8b10158920c6ddce66
+%define	snap	20260705
 %define	rel	1
 Release:	0.%{snap}.%{rel}
 License:	WTFPL v2
 Group:		Libraries
-Source0:	https://bitbucket.org/the-sekrit-twc/libp2p/get/%{gitref}.tar.gz#/%{name}-%{gitref}.tar.gz
-# Source0-md5:	12d82bf59fc7408107a21678dff40385
+Source0:	https://github.com/sekrit-twc/libp2p/archive/%{gitref}/%{name}-%{gitref}.tar.gz
+# Source0-md5:	1029f0e958cd8183458578bd994322bf
 Patch0:		%{name}-shared.patch
-URL:		https://bitbucket.org/the-sekrit-twc/libp2p
+URL:		https://github.com/sekrit-twc/libp2p
 BuildRequires:	libstdc++-devel >= 6:5
 BuildRequires:	libtool >= 2:1.5
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -65,7 +65,7 @@ Static libp2p library.
 Statyczna biblioteka libp2p.
 
 %prep
-%setup -q -n the-sekrit-twc-%{name}-%{gitref}
+%setup -q -n %{name}-%{gitref}
 %patch -P0 -p1
 
 %build
